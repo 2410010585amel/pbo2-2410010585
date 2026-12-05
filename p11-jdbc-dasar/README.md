@@ -2,7 +2,7 @@
 
 ## 1. Tangkapan Layar Keluaran `CrudAnggotaKonsol`
 
-![Keluaran CrudAnggotaKonsol]([output-crud-anggota.jpg](https://github.com/2410010585amel/pbo2-2410010585/blob/main/p11-docs/output-crud-anggota.jpg))
+![Keluaran CrudAnggotaKonsol](../p11-docs/output-crud-anggota.jpg)
 
 ### Penjelasan Tambahan Latihan Mandiri (Hapus NPM `2410010001`)
 Ketika mencoba menghapus anggota dengan NPM `2410010001` (Siti Rahmah), MySQL menolaknya dengan error `SQLIntegrityConstraintViolationException: Cannot delete or update a parent row: a foreign key constraint fails`. Hal ini terjadi karena data anggota tersebut masih direferensikan oleh kolom `anggota_id` pada tabel `peminjaman` yang memiliki constraint `FOREIGN KEY` (`fk_peminjaman_anggota`), sehingga database mencegah penghapusan data induk demi menjaga integritas relasi data.
