@@ -5,7 +5,7 @@ import id.ac.uniska.pbo2.siperpus.controller.BukuController;
 import id.ac.uniska.pbo2.siperpus.doa.memori.BukuDaoMemori;
 import id.ac.uniska.pbo2.siperpus.view.JendelaBuku;
 import javax.swing.SwingUtilities;
-import id.ac.uniska.pbo2.siperpus.doa.BukuDoa;
+import id.ac.uniska.pbo2.siperpus.doa.BukuDao;
 
 /** Titik awal aplikasi: merakit model, view, dan controller. */
 public class AplikasiBuku {
@@ -13,7 +13,7 @@ public class AplikasiBuku {
     public static void main(String[] args) {
         FlatLightLaf.setup();
         SwingUtilities.invokeLater(() -> {
-            BukuDoa dao = BukuDaoMemori.denganContoh();
+            BukuDao dao = BukuDaoMemori.denganContoh();
             JendelaBuku jendela = new JendelaBuku("SiPerpus: Data Buku");
             new BukuController(dao, jendela.getBukuPanel());
             jendela.setVisible(true);

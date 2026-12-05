@@ -3,7 +3,7 @@ package id.ac.uniska.pbo2.siperpus.controller;
 import id.ac.uniska.pbo2.siperpus.model.Buku;
 import id.ac.uniska.pbo2.siperpus.view.PanelBuku;
 import java.util.List;
-import id.ac.uniska.pbo2.siperpus.doa.BukuDoa;
+import id.ac.uniska.pbo2.siperpus.doa.BukuDao;
 
 /**
  * Menghubungkan PanelBuku (view) dengan BukuDao (model).
@@ -11,10 +11,10 @@ import id.ac.uniska.pbo2.siperpus.doa.BukuDoa;
  */
 public class BukuController {
 
-    private final BukuDoa dao;
+    private final BukuDao dao;
     private final PanelBuku view;
 
-    public BukuController(BukuDoa dao, PanelBuku view) {
+    public BukuController(BukuDao dao, PanelBuku view) {
         this.dao = dao;
         this.view = view;
         view.getTambahButton().addActionListener(e -> tambah());

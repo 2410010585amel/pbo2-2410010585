@@ -7,7 +7,7 @@ import java.util.List;
  * Kontrak akses data buku. Controller hanya mengenal interface ini, sehingga
  * penyimpanan di memori dapat diganti database tanpa mengubah controller dan tampilan.
  */
-public interface BukuDoa {
+public interface BukuDao {
 
     List<Buku> semua();
 

@@ -4,10 +4,10 @@ import id.ac.uniska.pbo2.siperpus.model.Buku;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
-import id.ac.uniska.pbo2.siperpus.doa.BukuDoa;
+import id.ac.uniska.pbo2.siperpus.doa.BukuDao;
 
 /** Implementasi BukuDao yang menyimpan data di memori. Data hilang saat aplikasi ditutup. */
-public class BukuDaoMemori implements BukuDoa {
+public class BukuDaoMemori implements BukuDao {
 
     private final List<Buku> daftar = new ArrayList<>();
     private int idTerakhir = 0;
