@@ -1,36 +1,23 @@
-# P10 - Class Diagram dan Struktur Proyek MVC (SiPerpus)
-
-- **Nama:** Fadliatul Amaliyah
-- **NPM:** 2410010585
-- **Kelas:** 5C Reguler Banjarmasin
-- **Mata Kuliah:** Pemrograman Berbasis Objek 2 (TIF1508)
-
----
+# P12 - Integrasi GUI dan Database dengan DAO
 
 ## Jawaban Eksperimen Praktikum 6
 
-### 1. Mengganti `BukuDaoMemori.denganContoh()` menjadi `new BukuDaoMemori()` di `AplikasiBuku`
-- **Yang tampil saat aplikasi dibuka:** Jendela *SiPerpus: Data Buku* terbuka dengan tabel kosong (tidak ada data buku) dan label status di bawah menampilkan `"Menampilkan 0 buku"`.
-- **Kelas yang perlu diubah:** Hanya kelas `AplikasiBuku` saja. Kelas `PanelBuku`, `DialogBuku`, `BukuController`, dan `BukuTableModel` tidak perlu diubah karena sudah terpisah melalui interface `BukuDao`.
+1. **Menambahkan satu buku, menutup aplikasi, lalu menjalankan lagi:**
+   Ketika saya menambahkan buku baru berjudul *Alsak* lalu menutup aplikasi dan membukanya kembali, data buku tersebut tetap tersimpan dan masih muncul di dalam tabel. Hal ini berbeda dengan aplikasi pada Pertemuan 10 (`BukuDaoMemori`) di mana data hanya tersimpan sementara di memori dan akan hilang saat aplikasi ditutup, sedangkan pada Pertemuan 12 data disimpan secara permanen di database MySQL.
 
-### 2. Menambahkan buku berkode `PBO-001`
-- **Hasil pengamatan:** Muncul dialog pesan kesalahan `"Kode PBO-001 sudah dipakai buku lain."`. Setelah pesan kesalahan ditutup, dialog **Tambah Buku** muncul kembali dengan seluruh data isian sebelumnya masih terisi utuh (kode, judul, penulis, tahun terbit, dan stok tidak hilang), sehingga pengguna tidak perlu mengetik ulang seluruh data.
+2. **Memilih buku `PBO-001` lalu klik Hapus:**
+   Buku `PBO-001` tidak dapat dihapus dan muncul pesan kesalahan bahwa buku sudah memiliki riwayat peminjaman. Hal ini disebabkan oleh constraint *foreign key* pada tabel `peminjaman` yang masih menggunakan `id` buku tersebut, dan pesan kesalahannya berasal dari penanganan `SQLIntegrityConstraintViolationException` di method `hapus()` pada kelas `BukuDaoJdbc.java` yang ditampilkan oleh `BukuController.java`.
 
-### 3. Memindahkan pemanggilan `dao.hapus` ke dalam `PanelBuku`
-- **Kelas yang harus diimpor:** `BukuDao` (serta `BukuDaoMemori` jika menginstansiasi objeknya langsung).
-- **Mengapa melanggar pola MVC:** Dalam pola MVC, `PanelBuku` berperan sebagai **View** yang hanya bertugas menyusun antarmuka dan menampilkan data. View tidak boleh memanggil DAO atau mengelola logika data secara langsung; tugas tersebut merupakan tanggung jawab **Controller (`BukuController`)**.
+3. **Mematikan layanan MySQL lalu menekan tombol Cari:**
+   Muncul kotak dialog pesan kesalahan *"Data buku gagal dibaca."* beserta detail penyebab kegagalan koneksi, namun aplikasi tidak berhenti secara tiba-tiba (*crash*).
 
-### 4. Menambahkan method `List<Buku> stokHabis();` pada interface `BukuDao`
-- **Kelas yang langsung gagal dikompilasi:** `BukuDaoMemori`.
-- **Mengapa:** Karena `BukuDaoMemori` mengimplementasikan interface `BukuDao` (`implements BukuDao`), sehingga wajib mengimplementasikan seluruh method yang ada pada kontrak interface tersebut.
+4. **Mengubah judul buku `GIT-001` melalui database lalu klik Cari di aplikasi:**
+   Judul buku `GIT-001` pada tabel di aplikasi langsung berubah menjadi *Pro Git Edisi 2*. Hal ini terjadi karena tombol **Cari** memanggil method `muatData()` yang menjalankan query `SELECT` langsung ke database MySQL untuk mengambil data terbaru.
 
-### 5. Menambahkan tombol `Cetak` ke `tombolPanel` pada `PanelBuku` tanpa event
-- **Kelas yang perlu diubah:** `PanelBuku` (untuk menambahkan method getter `getCetakButton()`) dan **`BukuController`** (untuk memasang `ActionListener` dan logika aksi saat tombol diklik).
-- **Mengapa bukan `PanelBuku`:** Karena `PanelBuku` merupakan lapisan **View** yang hanya menyediakan komponen tampilan, sedangkan penanganan aksi pengguna dan pemrosesan data merupakan tanggung jawab **Controller (`BukuController`)**.
-
----
+5. **Mengganti kembali `new BukuDaoJdbc()` menjadi `BukuDaoMemori.denganContoh()` saat MySQL mati:**
+   Aplikasi tetap dapat berjalan normal dan menampilkan daftar buku contoh meskipun layanan MySQL dalam keadaan mati, karena `BukuDaoMemori` membaca data dari `List` di memori lokal tanpa memerlukan koneksi ke database.
 
 ## Deklarasi Penggunaan AI
 
-- **Alat yang dipakai:** Gemini.
-- **Keperluan:** Digunakan untuk membantu memahami modul praktikum dan membantu memeriksa kesalahan deklarasi `package`/`import` dan tata letak layout.
+* **Alat yang digunakan:** Gemini
+* **Keperluan:** Membantu memahami alur materi pada modul praktikum dan memeriksa apabila terjadi error selama proses pengerjaan kode.
