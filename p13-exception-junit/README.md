@@ -1,14 +1,13 @@
 # Pertemuan 13 — Exception Handling dan Unit Test (`p13-exception-junit`)
 
-Proyek latihan PBO 2 (JDK 21, Maven, JUnit) pada paket `id.ac.uniska.pbo2.siperpus` yang mencakup validasi form (`Validator`), custom exception (`AturanPeminjamanException`), logika layanan (`PeminjamanService` termasuk `perpanjang`), serta unit test[span_0](start_span)[span_0](end_span)[span_1](start_span)[span_1](end_span).
+Proyek latihan PBO 2 (JDK 21, Maven, JUnit) pada paket `id.ac.uniska.pbo2.siperpus` yang mencakup validasi form (`Validator`), custom exception (`AturanPeminjamanException`), logika layanan (`PeminjamanService` termasuk `perpanjang`), serta unit test
 
 
 
 ## Bukti Pengujian
-Total pengujian yang dijalankan: **33 test lulus** (`Failures: 0, Errors: 0, Skipped: 0`, `BUILD SUCCESS`)[span_11](start_span)[span_11](end_span)[span_12](start_span)[span_12](end_span).
-
-![Hasil 33 Unit Test Lulus](../p13-docs/test-results-33-passed.png)[span_13](start_span)[span_13](end_span)[span_14](start_span)[span_14](end_span)
-![Output Maven Surefire Test](../p13-docs/output-test-maven-surefire.png)[span_15](start_span)[span_15](end_span)[span_16](start_span)[span_16](end_span)
+Total pengujian yang dijalankan: **33 test lulus** (`Failures: 0, Errors: 0, Skipped: 0`, `BUILD SUCCESS`).
+![Hasil 33 Unit Test Lulus](../p13-docs/test-results-33-passed.png)
+![Output Maven Surefire Test](../p13-docs/output-test-maven-surefire.png)
 
 ## Catatan Hasil Eksperimen Praktikum 6
 1. **Ubah `DENDA_PER_HARI` jadi 2000**
