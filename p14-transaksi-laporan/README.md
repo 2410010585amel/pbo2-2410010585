@@ -1,23 +1,39 @@
-# P12 - Integrasi GUI dan Database dengan DAO
+# Praktikum 14: Transaksi, Laporan, dan Uji Kegunaan
+
+Proyek ini merupakan implementasi modul **Praktikum 14** (`p14-transaksi-laporan`) pada repository `pbo2-2410010585`, lengkap dengan penyelesaian **Tugas 1** dan **Tugas 2**.
+
+---
 
 ## Jawaban Eksperimen Praktikum 6
+1. **Perbandingan `IS NULL` vs `= NULL`:** Laporan peminjaman tidak menampilkan isi (kosong) dan muncul pemberitahuan bahwa laporan tidak bisa dibaca.
+2. **Batas Peminjaman Anggota:** Muncul peringatan bahwa Siti Rahmah telah meminjam buku sebanyak 3 kali (mencapai batas maksimal peminjaman).
+3. **Alasan Stok Buku Berubah:** Setiap kali transaksi peminjaman berhasil disimpan atau buku dikembalikan, stok buku otomatis diperbarui di dalam satu transaksi database agar data ketersediaan buku tetap akurat dan konsisten.
 
-1. **Menambahkan satu buku, menutup aplikasi, lalu menjalankan lagi:**
-   Ketika saya menambahkan buku baru berjudul *Alsak* lalu menutup aplikasi dan membukanya kembali, data buku tersebut tetap tersimpan dan masih muncul di dalam tabel. Hal ini berbeda dengan aplikasi pada Pertemuan 10 (`BukuDaoMemori`) di mana data hanya tersimpan sementara di memori dan akan hilang saat aplikasi ditutup, sedangkan pada Pertemuan 12 data disimpan secara permanen di database MySQL.
+---
 
-2. **Memilih buku `PBO-001` lalu klik Hapus:**
-   Buku `PBO-001` tidak dapat dihapus dan muncul pesan kesalahan bahwa buku sudah memiliki riwayat peminjaman. Hal ini disebabkan oleh constraint *foreign key* pada tabel `peminjaman` yang masih menggunakan `id` buku tersebut, dan pesan kesalahannya berasal dari penanganan `SQLIntegrityConstraintViolationException` di method `hapus()` pada kelas `BukuDaoJdbc.java` yang ditampilkan oleh `BukuController.java`.
+## Jawaban Eksperimen Tugas 2
+1. **Filter Tanggal `01/09/2026` – `30/09/2026` dengan Status `Terlambat`:**
+   Tidak ada hasil yang keluar pada rentang tanggal tersebut. Hasil pencarian status *Terlambat* dapat berbeda jika dijalankan pada hari lain karena acuan perbandingan jatuh tempo menggunakan tanggal hari ini (`LocalDate.now()`).
 
-3. **Mematikan layanan MySQL lalu menekan tombol Cari:**
-   Muncul kotak dialog pesan kesalahan *"Data buku gagal dibaca."* beserta detail penyebab kegagalan koneksi, namun aplikasi tidak berhenti secara tiba-tiba (*crash*).
+2. **Ekspor CSV dan Penjumlahan dengan `SUM` di Excel:**
+   **Bisa.** Kolom `Denda` diekspor sebagai angka murni tanpa teks `"Rp"`, sehingga dapat langsung dijumlahkan menggunakan rumus `=SUM(I2:I4)` di Excel (setelah kolom CSV dipisahkan menggunakan fitur *Text to Columns* jika pengaturan wilayah Excel menggunakan pemisah titik koma).
 
-4. **Mengubah judul buku `GIT-001` melalui database lalu klik Cari di aplikasi:**
-   Judul buku `GIT-001` pada tabel di aplikasi langsung berubah menjadi *Pro Git Edisi 2*. Hal ini terjadi karena tombol **Cari** memanggil method `muatData()` yang menjalankan query `SELECT` langsung ke database MySQL untuk mengambil data terbaru.
+   ![Hasil Rumus SUM di Excel](../p14-docs/eksperimen-excel-sum.png)
 
-5. **Mengganti kembali `new BukuDaoJdbc()` menjadi `BukuDaoMemori.denganContoh()` saat MySQL mati:**
-   Aplikasi tetap dapat berjalan normal dan menampilkan daftar buku contoh meskipun layanan MySQL dalam keadaan mati, karena `BukuDaoMemori` membaca data dari `List` di memori lokal tanpa memerlukan koneksi ke database.
+3. **Cetak Laporan ke PDF:**
+   **Bisa.** Karena praktikum dikerjakan di macOS (tidak tersedia *Microsoft Print to PDF*), pencetakan dilakukan menggunakan printer virtual dengan opsi `Print To File` lalu disimpan sebagai file `laporan.pdf`. Pada file PDF yang dihasilkan, judul (header) tampil sesuai tab yang aktif (`Daftar Peminjaman`) dan nomor halaman (footer) tampil dengan format `Halaman 1`.
+
+   ![Hasil Cetak PDF di Preview](../p14-docs/eksperimen-cetak-pdf.png)
+
+---
+
+## Hasil Pengujian (Test Results)
+Seluruh pengujian otomatis (unit test) berhasil lulus **100,00%** (40 test lulus tanpa ada *failure* maupun *error*, mencakup seluruh 39 test wajib).
+
+![Hasil Test Results NetBeans](../p14-docs/test-results.png)
+
+---
 
 ## Deklarasi Penggunaan AI
-
-* **Alat yang digunakan:** Gemini
-* **Keperluan:** Membantu memahami alur materi pada modul praktikum dan memeriksa apabila terjadi error selama proses pengerjaan kode.
+* **Alat yang dipakai:** Gemini (AI Assistant)
+* **Keperluan:** Membantu memahami alur kode, menganalisis penyebab error (baik error kompilasi maupun kendala lingkungan macOS saat ekspor/cetak PDF), dan memperbaiki error selama pengerjaan praktikum ini.
